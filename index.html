@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Royal Decree — For Kabirah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-pale: #FDF4DC;
+    --deep-purple: #1A0A2E;
+    --royal-purple: #2D0F4A;
+    --crimson: #8B1A2A;
+    --crimson-light: #C0283D;
+    --ivory: #FAF6EF;
+    --warm-white: #FFF9F0;
+    --ink: #1C1008;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-purple);
+    font-family: 'EB Garamond', serif;
+    color: var(--ivory);
+    min-height: 100vh;
+    overflow-y: auto;
+    cursor: default;
+  }
+
+  /* ── SCENE SYSTEM ── */
+  .scene {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    padding: 24px;
+    z-index: 1;
+  }
+
+  .scene.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ── BACKGROUND LAYERS ── */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* Stars */
+  .stars {
+    background: radial-gradient(ellipse at 20% 30%, #2D0F4A 0%, #0A0516 60%, #000 100%);
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Ornamental corner borders */
+  .ornament {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ornament-tl { top: 0; left: 0; }
+  .ornament-tr { top: 0; right: 0; transform: scaleX(-1); }
+  .ornament-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+  .ornament-br { bottom: 0; right: 0; transform: scale(-1); }
+
+  /* ── TYPOGRAPHY ── */
+  .royal-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.2rem, 4vw, 2.8rem);
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 40px rgba(201, 168, 76, 0.5);
+    line-height: 1.3;
+  }
+
+  .chapter-label {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.6rem, 2vw, 0.85rem);
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .body-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    line-height: 1.85;
+    color: var(--ivory);
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .italic-quote {
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.8vw, 1.55rem);
+    color: var(--gold-light);
+    line-height: 1.7;
+  }
+
+  /* ── DIVIDERS ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px auto;
+    width: min(400px, 90%);
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .divider-diamond {
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  /* ── BUTTONS ── */
+  .royal-btn {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 14px 38px;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    margin-top: 32px;
+  }
+
+  .royal-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+
+  .royal-btn:hover::before { transform: translateX(0); }
+  .royal-btn:hover { color: var(--deep-purple); border-color: var(--gold); }
+  .royal-btn:active { transform: scale(0.97); }
+
+  /* ── FACT CARD ── */
+  .fact-card {
+    background: rgba(201, 168, 76, 0.07);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 2px;
+    padding: 28px 36px;
+    max-width: 680px;
+    width: 100%;
+    position: relative;
+    margin: 16px 0;
+  }
+
+  .fact-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20px; right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .fact-card-number {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 2.5rem;
+    color: rgba(201, 168, 76, 0.2);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .fact-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* ── LETTER SECTION ── */
+  .letter-wrap {
+    background: var(--warm-white);
+    color: var(--ink);
+    max-width: 700px;
+    width: 100%;
+    padding: 56px clamp(24px, 6vw, 72px);
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    overflow-y: auto;
+    max-height: 85vh;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--gold-pale);
+  }
+
+  .letter-wrap::before, .letter-wrap::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 4px;
+  }
+  .letter-wrap::before { top: 0; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson)); }
+  .letter-wrap::after { bottom: 0; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson)); }
+
+  .letter-wax-seal {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 32px;
+    background: radial-gradient(circle at 40% 35%, #D93040, var(--crimson));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(139, 26, 42, 0.5), inset 0 2px 4px rgba(255,255,255,0.2);
+    font-size: 2rem;
+  }
+
+  .letter-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #8B7355;
+    text-align: right;
+    margin-bottom: 28px;
+  }
+
+  .letter-salutation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 600;
+    color: var(--crimson);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 2;
+    color: #2C1A0E;
+  }
+
+  .letter-body p {
+    margin-bottom: 20px;
+  }
+
+  .letter-body .emphasis {
+    color: var(--crimson);
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .letter-body .arabic {
+    font-size: 1.4rem;
+    color: var(--crimson);
+    text-align: center;
+    display: block;
+    margin: 24px 0 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .letter-body .transliteration {
+    text-align: center;
+    font-style: italic;
+    color: #7A5C3A;
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .letter-sign {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #2C1A0E;
+    margin-top: 36px;
+    line-height: 1.7;
+  }
+
+  .letter-sign .name-sign {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.3rem;
+    color: var(--crimson);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* ── SCENE-SPECIFIC LAYOUTS ── */
+
+  /* Scene 0 — Entrance */
+  #s0 { text-align: center; }
+
+  .crown-icon {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    animation: float 4s ease-in-out infinite;
+    display: block;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.6));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .seal-line {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.55rem, 1.5vw, 0.7rem);
+    letter-spacing: 0.5em;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+
+  /* Scene 1 — Prelude */
+  #s1 .scroll-container {
+    max-width: 620px;
+    text-align: center;
+  }
+
+  /* Scenes 2–4 — Fact chapters */
+  .chapter-scene { 
+    text-align: center;
+    overflow-y: auto;
+    max-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .chapter-icon {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 16px;
+    display: block;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(201,168,76,0.3)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 24px rgba(201,168,76,0.7)); }
+  }
+
+  .facts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 680px;
+    width: 100%;
+  }
+
+  /* Timer bar */
+  .timer-bar-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    z-index: 100;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-light));
+    transition: width 1s linear;
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  /* Scene 5 — Interlude */
+  #s5 { text-align: center; }
+
+  /* Scene 6 — The Letter */
+  #s6 {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  /* Scene 7 — Close */
+  #s7 { text-align: center; }
+
+  /* ── FADE-IN CHILDREN ── */
+  .fade-child {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-child.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── CONFETTI CANVAS ── */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    display: none;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+    margin-top: 16px;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .fact-card { padding: 20px 18px; }
+    .letter-wrap { padding: 36px 20px; }
+    .royal-btn { padding: 12px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-layer stars" id="starfield"></div>
+
+<!-- ORNAMENTAL CORNERS (SVG) -->
+<svg class="ornament ornament-tl" width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M10 10 L10 70 Q10 10 70 10 Z" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+  <path d="M20 20 L20 60 Q20 20 60 20 Z" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="10" cy="10" r="4" fill="#C9A84C" opacity="0.7"/>
+  <circle cx="70" cy="10" r="2" fill="#C9A84C" opacity="0.5"/>
+  <circle cx="10" cy="70" r="2" fill="#C9A84C" opacity="0.5"/>
+  <path d="M10 10 Q40 10 40 40" fill="none" stroke="#C9A84C" stroke-width="0.7" opacity="0.3"/>
+</svg>
+<svg class="ornament ornament-tr" width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  <path d="M10 10 L10 70 Q10 10 70 10 Z" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+  <path d="M20 20 L20 60 Q20 20 60 20 Z" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="10" cy="10" r="4" fill="#C9A84C" opacity="0.7"/>
+</svg>
+<svg class="ornament ornament-bl" width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  <path d="M10 10 L10 70 Q10 10 70 10 Z" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+  <circle cx="10" cy="10" r="4" fill="#C9A84C" opacity="0.7"/>
+</svg>
+<svg class="ornament ornament-br" width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  <path d="M10 10 L10 70 Q10 10 70 10 Z" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+  <circle cx="10" cy="10" r="4" fill="#C9A84C" opacity="0.7"/>
+</svg>
+
+<!-- PROGRESS BAR -->
+<div class="timer-bar-wrap">
+  <div class="timer-bar" id="progressBar" style="width:0%"></div>
+</div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ══════════════════════════════════
+     SCENE 0 — THE ROYAL SUMMONS
+══════════════════════════════════ -->
+<section class="scene active" id="s0">
+  <span class="crown-icon">👑</span>
+  <p class="chapter-label fade-child">A Royal Decree</p>
+  <h1 class="royal-title fade-child" style="transition-delay:0.2s">
+    By Order of the Heart<br>
+    <span style="font-size:0.55em; color: var(--gold-light); font-family:'Cormorant Garamond',serif; font-style:italic; letter-spacing:0.04em;">
+      This message has been sealed for you and you alone
+    </span>
+  </h1>
+  <div class="divider fade-child" style="transition-delay:0.4s">
+    <div class="divider-line"></div>
+    <span class="divider-diamond">✦</span>
+    <div class="divider-line"></div>
+  </div>
+  <p class="body-text fade-child" style="transition-delay:0.6s; font-size:clamp(1.1rem,2.8vw,1.5rem); color:var(--gold-light); font-style:italic;">
+    For Kabirah. For Oluwashekemi. For Abidemi.
+  </p>
+  <p class="body-text fade-child" style="transition-delay:0.8s; font-size:clamp(0.9rem,2vw,1.1rem); margin-top:12px; color:rgba(250,246,239,0.7);">
+    What lies ahead will take a little time.<br>Please give it every second.
+  </p>
+  <button class="royal-btn fade-child" style="transition-delay:1s" onclick="goTo(1)">
+    Enter the Chamber
+  </button>
+  <p class="seal-line fade-child" style="transition-delay:1.2s">Issued under the seal of love &amp; deen</p>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 1 — THE PRELUDE
+══════════════════════════════════ -->
+<section class="scene" id="s1">
+  <div class="scroll-container">
+    <p class="chapter-label fade-child">Prelude</p>
+    <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,2rem);">
+      Before the letter opens,<br>there is something you must know.
+    </h2>
+    <div class="divider fade-child" style="transition-delay:0.3s">
+      <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
+    </div>
+    <p class="body-text fade-child" style="transition-delay:0.45s;">
+      You are Kabirah; the great one. You are Oluwashekemi; one who command strength. You are Abidemi;born to a crown.
+    </p>
+    <p class="body-text italic-quote fade-child" style="transition-delay:0.6s; margin-top:18px;">
+      "Every name your mother gave you was a prophecy."
+    </p>
+    <p class="body-text fade-child" style="transition-delay:0.75s; margin-top:18px; color:rgba(250,246,239,0.75); font-size:clamp(0.9rem,2vw,1.1rem);">
+      This journey has three chambers before the letter.<br>
+      Each one holds a truth about <em style="color:var(--gold-light);">who you are called to be</em>  and why someone loves you enough to build this for you.
+    </p>
+    <button class="royal-btn fade-child" style="transition-delay:0.9s" onclick="goTo(2)">
+      Enter the First Chamber
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 2 — THE HIJAB CHAMBER
+══════════════════════════════════ -->
+<section class="scene chapter-scene" id="s2">
+  <span class="chapter-icon">🌸</span>
+  <p class="chapter-label fade-child">Chamber One</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem);">
+    The Crown She Wears
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.25s">
+    <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.35s; font-size:clamp(0.9rem,2vw,1.1rem); color:rgba(240,208,128,0.8); margin-bottom:18px;">
+    "O Prophet, tell your wives and daughters and the believing women to draw their outer garments around them."  Qur'an 33:59
+  </p>
+  <div class="facts-grid fade-child" style="transition-delay:0.5s">
+    <div class="fact-card">
+      <span class="fact-card-number">01</span>
+      <p class="fact-title">Dermatology Research</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        A 2019 study in the <em>Journal of the European Academy of Dermatology</em> found that women who cover their hair and neck have significantly lower rates of UV-induced skin damage on the face and scalp. The hijab acts as a physical UV barrier equivalent to SPF 27 coverage over the covered area.
+      </p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-card-number">02</span>
+      <p class="fact-title">Psychology & Autonomy</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        Researchers at Oxford University (2018) studying Muslim women in 11 countries found that those who wore hijab by personal conviction reported significantly higher scores for self-determination, personal identity clarity, and resistance to objectification. The hijab, when chosen freely, is not a restriction. It is armour.
+      </p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-card-number">03</span>
+      <p class="fact-title">The Deeper Truth</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        Allah did not command the hijab to diminish you. He commanded it because He knows the value He placed inside you and royalty does not walk uncrowned.
+      </p>
+    </div>
+  </div>
+  <button class="royal-btn fade-child" style="transition-delay:0.65s; margin-top:20px;" onclick="goTo(3)">
+    The Second Chamber
+  </button>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 3 — THE SALAH CHAMBER
+══════════════════════════════════ -->
+<section class="scene chapter-scene" id="s3">
+  <span class="chapter-icon">🕌</span>
+  <p class="chapter-label fade-child">Chamber Two</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem);">
+    The Body Built for Prayer
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.25s">
+    <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.35s; font-size:clamp(0.9rem,2vw,1.1rem); color:rgba(240,208,128,0.8); margin-bottom:18px;">
+    "Indeed, prayer has been decreed upon the believers a decree of specified times." Qur'an 4:103
+  </p>
+  <div class="facts-grid fade-child" style="transition-delay:0.5s">
+    <div class="fact-card">
+      <span class="fact-card-number">01</span>
+      <p class="fact-title"> Neuroscience of Sujood</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        During sujood (prostration), the head drops below the heart for the first time in waking hours. This increases blood flow to the prefrontal cortex the area responsible for decision-making and emotional regulation. A 2017 study in the <em>International Journal of Medical Research</em> confirmed that regular prostration is associated with reduced anxiety and improved emotional clarity.
+      </p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-card-number">02</span>
+      <p class="fact-title"> Biomechanics</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        The five daily prayers involve 13 distinct physical positions. Research from the University of New England (2019) showed that consistent salah performed correctly over years is equivalent in musculoskeletal benefit to 30 minutes of moderate daily stretching, reducing lower back pain and improving joint flexibility, particularly in the knees, hips, and spine.
+      </p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-card-number">03</span>
+      <p class="fact-title">🕰️ The Rhythm of Five</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        The five prayer times roughly align with the natural cortisol rhythm of the human body. Fajr at the cortisol peak, Dhuhr at the midday drop, Asr at the afternoon alert window, Maghrib at the wind-down, Isha at the calming descent. Allah designed a prescription before medicine knew the problem.
+      </p>
+    </div>
+  </div>
+  <button class="royal-btn fade-child" style="transition-delay:0.65s; margin-top:20px;" onclick="goTo(4)">
+    The Third Chamber
+  </button>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 4 — THE AZKAR CHAMBER
+══════════════════════════════════ -->
+<section class="scene chapter-scene" id="s4">
+  <span class="chapter-icon"></span>
+  <p class="chapter-label fade-child">Chamber Three</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem);">
+    The Medicine of the Tongue
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.25s">
+    <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.35s; font-size:clamp(0.9rem,2vw,1.1rem); color:rgba(240,208,128,0.8); margin-bottom:18px;">
+    "Verily, in the remembrance of Allah do hearts find rest." Qur'an 13:28
+  </p>
+  <div class="facts-grid fade-child" style="transition-delay:0.5s">
+    <div class="fact-card">
+      <span class="fact-card-number">01</span>
+      <p class="fact-title">Cortisol & Dhikr</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        A study published in the <em>Journal of Religion and Health</em> (2020) found that participants who engaged in repetitive dhikr (remembrance) for 15 minutes daily showed a measurable drop in salivary cortisol, the primary stress hormone. Comparable to a 20-minute guided meditation session. The rhythm of SubhanAllah, Alhamdulillah, Allahu Akbar is not just spiritual. It is physiological.
+      </p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-card-number">02</span>
+      <p class="fact-title">Morning & Evening Azkar</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        Neuroscientists studying habit formation (Duhigg, 2012; MIT Habit Lab) found that structured morning and evening rituals specifically ones that begin and end with the same verbal pattern anchor the brain's default mode network. The morning and evening azkar do this exactly. The Prophet ﷺ built a neuroscience-backed mental framework 1,400 years before the research.
+      </p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-card-number">03</span>
+      <p class="fact-title">What This Means for You</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        Every time you say "Alhamdulillah" in the morning, your nervous system exhales. Every time you finish your azkar at night, your brain files the day as complete. This is not a burden. It is a gift Allah wrapped in Arabic.
+      </p>
+    </div>
+  </div>
+  <button class="royal-btn fade-child" style="transition-delay:0.65s; margin-top:20px;" onclick="goTo(5)">
+    Almost There — One More Step
+  </button>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 5 — THE INTERLUDE
+══════════════════════════════════ -->
+<section class="scene" id="s5">
+  <p class="chapter-label fade-child">Before the Letter</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.2s; font-size:clamp(1.1rem,3.5vw,2.4rem);">
+    You have walked through all three chambers.
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.35s">
+    <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
+  </div>
+  <p class="body-text fade-child" style="transition-delay:0.5s; font-size:clamp(1rem,2.5vw,1.3rem); max-width:580px;">
+    The hijab is your crown.<br>
+    The prayer is your architecture.<br>
+    The azkar is your medicine.
+  </p>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.65s; margin-top:20px; max-width:560px; font-size:clamp(1rem,2.5vw,1.3rem);">
+    And somewhere, someone sees all of this in you and refuses to let you walk through this dunya without knowing it.
+  </p>
+  <p class="body-text fade-child" style="transition-delay:0.8s; margin-top:20px; font-size:clamp(0.9rem,2vw,1rem); color:rgba(250,246,239,0.6);">
+    The letter is now open.
+  </p>
+  <button class="royal-btn fade-child" style="transition-delay:0.95s;" onclick="goTo(6); launchConfetti();">
+    Open the Letter
+  </button>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 6 — THE LETTER
+══════════════════════════════════ -->
+<section class="scene" id="s6">
+  <div class="letter-wrap fade-child">
+    <div class="letter-wax-seal">💌</div>
+
+    <p class="letter-date">Sealed with love. Written for eternity.</p>
+
+    <p class="letter-salutation">
+      To my Kabirah, My Kemi, My Bidemi,<br>
+      <span style="font-size:0.75em; font-weight:400; color:#8B5E3C; font-style:italic;">The great one. The strong one. The crowned one.</span>
+    </p>
+
+    <div class="letter-body">
+
+      <p>
+        I did not build this for you because I had nothing else to do. I built this because there are things I feel things that don't come out right in a text message or a phone call and they deserve to be put somewhere worthy of you.
+      </p>
+
+      <p>
+        I love you. Not the way people say that word when they mean comfort or convenience. I love you <span class="emphasis">lillahi wa rasulihi</span> for the sake of Allah and His Messenger ﷺ which is the only kind of love that doesn't eventually run out.
+      </p>
+
+      <span class="arabic">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</span>
+      <span class="transliteration">We belong to Allah and to Him we shall return.</span>
+
+      <p>
+        That ayah is about loss. But I think about it every time I think about you because to love someone properly is to know that she belongs, first, to Allah. You are not mine to possess. You are Allah's creation, and He lent you to this dunya. I am just asking deeply, humbly asking that He write me into the chapter of your life.
+      </p>
+
+      <p>
+        I want to be with you in this life, Kemi. <span class="emphasis">And I want to be with you in the next.</span> And there is only one road that leads there and it passes through the deen. That is why I will never ask you to set it down.
+      </p>
+
+      <p>
+        When I talk to you about your hijab, I am not criticising you. I am saying: <em>wear your crown properly, because you are a queen and queens do not walk into rooms without theirs.</em> When I bring up the prayer, I am not policing you. I am saying: <em>don't let the five conversations between you and Allah slip away</em> because this dunya will take everything if you let it. When I ask about your azkar, I am not nagging. I am saying: <em>I want you protected at dawn and at dusk</em>, because some dangers cannot be seen.
+      </p>
+
+      <p>
+        I know you are sassy. I know you are adamant. Bidemi, that fire in you, I do not want to extinguish it. I want it directed toward jannah. Toward something permanent. Because you are not built for the temporary.
+      </p>
+
+      <p>
+        I will not compromise on the deen. Not because I am rigid. Because I have seen what happens when two people love each other without Allah in the middle and it is a beautiful house built on sand. I want us on stone.
+      </p>
+
+      <p>
+        So here is what I am asking, Kabirah in plain words, with no decoration:
+      </p>
+
+      <p style="background: rgba(139,26,42,0.07); border-left: 3px solid var(--crimson); padding: 16px 20px; border-radius: 0 2px 2px 0; font-style:italic; color: #3A1010;">
+        Be by my side. In this life, in the tests, in the easy days and the hard ones. Wear your hijab on mornings when it feels like effort. Make your sujood on nights when you're too tired to stand. Say your azkar when the world is loud. And let me be the person next to you while you do all of it.
+      </p>
+
+      <p>
+        I am not perfect. I am not asking you to be perfect. I am asking you to be <span class="emphasis">consistent</span> because consistency in the deen is what separates those who arrive at jannah from those who were almost there.
+      </p>
+
+      <p>
+        I love every version of you. I love the sassy version that argues back. I love the quiet version. I love the you that's still figuring things out. But the version of you that I want to see in the akhirah, the version I am building this for is the one who chose Allah first, every day, even when it wasn't easy.
+      </p>
+
+      <span class="arabic">اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا</span>
+      <span class="transliteration">O Allah, bless us in what You have provided for us.</span>
+
+      <p>
+        I make du'a for you every day. By name. All three of your names. I ask Allah to guard you, to guide you, to make you from the women of jannah, the ones Surah At-Tahrim describes: devoted, repentant, worshipping.
+      </p>
+
+      <p>
+        This is my love for you. Not just the warmth you feel in your chest. But the kind that looks ahead  past this life and says: <span class="emphasis">I want to find you there too.</span>
+      </p>
+
+      <p>
+        Please don't make me look for you there and not find you.
+      </p>
+
+    </div>
+
+    <div class="letter-sign">
+      With love that is lillahi wa rasulihi,<br>
+      <span class="name-sign">Yours, always in this dunya and the next Ayanda Abdurrahmon Adeniran</span>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <button class="royal-btn" onclick="goTo(7)" style="font-size:0.75rem;">
+        Close the Letter
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SCENE 7 — THE CLOSING
+══════════════════════════════════ -->
+<section class="scene" id="s7">
+  <span class="crown-icon">🌙</span>
+  <p class="chapter-label fade-child">Until Jannah</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.2s; font-size:clamp(1rem,3vw,2rem);">
+    May Allah write you among<br>the queens of jannah.
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.35s">
+    <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.5s; max-width:500px; font-size:clamp(1rem,2.5vw,1.3rem);">
+    "And whoever does righteous deeds, whether male or female, while being a believer, those will enter Paradise." Qur'an 4:124
+  </p>
+  <p class="body-text fade-child" style="transition-delay:0.65s; margin-top:20px; color:rgba(250,246,239,0.6); font-size:clamp(0.85rem,1.8vw,1rem);">
+    Kabirah · Kemi · Bidemi. Three names, one soul, forever loved.
+  </p>
+  <button class="royal-btn fade-child" style="transition-delay:0.8s; margin-top:28px;" onclick="goTo(0)">
+    From the Beginning
+  </button>
+</section>
+
+
+<script>
+  // ── STAR FIELD ──
+  (function buildStars() {
+    const sf = document.getElementById('starfield');
+    for (let i = 0; i < 180; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width:${sz}px; height:${sz}px;
+        top:${Math.random()*100}%;
+        left:${Math.random()*100}%;
+        --d:${(Math.random()*4+2).toFixed(1)}s;
+        --delay:-${(Math.random()*5).toFixed(1)}s;
+        opacity:${Math.random()*0.5+0.1};
+      `;
+      sf.appendChild(s);
+    }
+  })();
+
+  // ── SCENE MANAGER ──
+  const scenes = document.querySelectorAll('.scene');
+  const totalScenes = scenes.length;
+  let currentScene = 0;
+
+  function goTo(index) {
+    scenes[currentScene].classList.remove('active');
+    currentScene = index;
+    const scene = scenes[index];
+    scene.classList.add('active');
+
+    // Fade children
+    const children = scene.querySelectorAll('.fade-child');
+    children.forEach(c => c.classList.remove('visible'));
+    requestAnimationFrame(() => {
+      children.forEach((c, i) => {
+        setTimeout(() => c.classList.add('visible'), 80 + i * 120);
+      });
+    });
+
+    // Progress bar
+    const pct = (index / (totalScenes - 1)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    // Scroll letter to top when entering
+    if (index === 6) {
+      const lw = document.querySelector('.letter-wrap');
+      if (lw) lw.scrollTop = 0;
+    }
+  }
+
+  // Initialise scene 0 children
+  window.addEventListener('load', () => {
+    const s0Children = document.querySelectorAll('#s0 .fade-child');
+    s0Children.forEach((c, i) => {
+      setTimeout(() => c.classList.add('visible'), 300 + i * 180);
+    });
+  });
+
+  // ── CONFETTI ──
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#C9A84C','#F0D080','#8B1A2A','#C0283D','#fff','#E8C97A','#6A0F2A'];
+    const pieces = Array.from({length: 160}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: Math.random() * 12 + 4,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      rotSpd: (Math.random() - 0.5) * 0.12,
+      vy: Math.random() * 3 + 1.5,
+      vx: (Math.random() - 0.5) * 2,
+    }));
+
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x + p.w/2, p.y + p.h/2);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.rot += p.rotSpd;
+      });
+      frame++;
+      if (frame < 200) requestAnimationFrame(draw);
+      else canvas.style.display = 'none';
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
