@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Royal Decree — For Kabirah</title>
+<title>A Royal Decree: For Kabirah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -20,6 +20,9 @@
     --ivory: #FAF6EF;
     --warm-white: #FFF9F0;
     --ink: #1C1008;
+    --water-blue: #1A4A6B;
+    --water-light: #5BA4CF;
+    --water-pale: #D6EAF8;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,12 +43,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.8s ease;
-    padding: 24px;
+    padding: 48px 24px 60px;
     z-index: 1;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201,168,76,0.4) transparent;
+  }
+
+  #s0, #s1, #s5, #s7 {
+    justify-content: center;
+    padding: 24px;
   }
 
   .scene.active {
@@ -60,7 +72,6 @@
     z-index: 0;
   }
 
-  /* Stars */
   .stars {
     background: radial-gradient(ellipse at 20% 30%, #2D0F4A 0%, #0A0516 60%, #000 100%);
   }
@@ -176,16 +187,136 @@
   .royal-btn:hover { color: var(--deep-purple); border-color: var(--gold); }
   .royal-btn:active { transform: scale(0.97); }
 
-  /* ── FACT CARD ── */
+  /* ── SCROLL LIBRARY (HOME SCREEN) ── */
+  .scroll-library {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(600px, 94%);
+    margin-top: 8px;
+  }
+
+  .scroll-card {
+    border: 1px solid rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.05);
+    padding: 22px 28px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease, border-color 0.4s ease, transform 0.2s ease;
+    text-align: left;
+  }
+
+  .scroll-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .scroll-card:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: rgba(201,168,76,0.7);
+    transform: translateY(-2px);
+  }
+
+  .scroll-card.water-card {
+    border-color: rgba(91,164,207,0.4);
+    background: rgba(26,74,107,0.12);
+  }
+  .scroll-card.water-card::before {
+    background: linear-gradient(90deg, transparent, var(--water-light), transparent);
+  }
+  .scroll-card.water-card:hover {
+    background: rgba(26,74,107,0.22);
+    border-color: rgba(91,164,207,0.75);
+  }
+
+  .scroll-card-number {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .scroll-card.water-card .scroll-card-number {
+    color: var(--water-light);
+  }
+
+  .scroll-card-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+    color: var(--gold);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .scroll-card.water-card .scroll-card-title {
+    color: var(--water-light);
+  }
+
+  .scroll-card-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    color: rgba(250,246,239,0.65);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .scroll-card-arrow {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 1.1rem;
+    opacity: 0.5;
+    transition: opacity 0.3s, right 0.3s;
+  }
+  .scroll-card.water-card .scroll-card-arrow { color: var(--water-light); }
+  .scroll-card:hover .scroll-card-arrow { opacity: 1; right: 16px; }
+
+  /* Chapter scenes */
+  .chapter-scene {
+    padding-bottom: 100px;
+    text-align: center;
+    overflow-y: auto;
+    max-height: 100vh;
+    padding: 40px 24px;
+  }
+  .chapter-scene .chapter-icon { margin-bottom: 6px; font-size: clamp(2rem, 5vw, 3rem); }
+  .chapter-scene .royal-title { font-size: clamp(0.95rem, 2.5vw, 1.6rem); }
+  .chapter-scene .divider { margin: 10px auto; }
+  .chapter-scene .italic-quote { font-size: clamp(0.8rem, 1.6vw, 0.95rem); margin-bottom: 8px; line-height: 1.5; }
+  .facts-grid { gap: 8px; }
+
+  /* Sticky next-button footer */
+  .chapter-btn-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 12px 24px 22px;
+    background: linear-gradient(to top, rgba(10,5,22,1) 55%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .chapter-btn-bar.show { opacity: 1; pointer-events: all; }
+  .chapter-btn-bar .royal-btn { margin-top: 0; }
+
   .fact-card {
     background: rgba(201, 168, 76, 0.07);
     border: 1px solid rgba(201, 168, 76, 0.3);
     border-radius: 2px;
-    padding: 28px 36px;
+    padding: 16px 24px;
     max-width: 680px;
     width: 100%;
     position: relative;
-    margin: 16px 0;
+    margin: 0;
   }
 
   .fact-card::before {
@@ -194,6 +325,15 @@
     top: -1px; left: 20px; right: 20px;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Water-themed fact cards */
+  .fact-card.water-fact {
+    background: rgba(26,74,107,0.18);
+    border-color: rgba(91,164,207,0.3);
+  }
+  .fact-card.water-fact::before {
+    background: linear-gradient(90deg, transparent, var(--water-light), transparent);
   }
 
   .fact-card-number {
@@ -205,6 +345,9 @@
     right: 20px;
     line-height: 1;
   }
+  .water-fact .fact-card-number {
+    color: rgba(91,164,207,0.2);
+  }
 
   .fact-title {
     font-family: 'Cinzel', serif;
@@ -213,6 +356,9 @@
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: 10px;
+  }
+  .water-fact .fact-title {
+    color: var(--water-light);
   }
 
   /* ── LETTER SECTION ── */
@@ -239,6 +385,17 @@
   .letter-wrap::before { top: 0; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson)); }
   .letter-wrap::after { bottom: 0; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson)); }
 
+  /* Water letter variant */
+  .letter-wrap.water-wrap {
+    background: #F0F8FF;
+  }
+  .letter-wrap.water-wrap::before {
+    background: linear-gradient(90deg, var(--water-blue), var(--water-light), var(--water-blue));
+  }
+  .letter-wrap.water-wrap::after {
+    background: linear-gradient(90deg, var(--water-blue), var(--water-light), var(--water-blue));
+  }
+
   .letter-wax-seal {
     width: 80px;
     height: 80px;
@@ -250,6 +407,11 @@
     justify-content: center;
     box-shadow: 0 4px 20px rgba(139, 26, 42, 0.5), inset 0 2px 4px rgba(255,255,255,0.2);
     font-size: 2rem;
+  }
+
+  .water-seal {
+    background: radial-gradient(circle at 40% 35%, #5BA4CF, var(--water-blue));
+    box-shadow: 0 4px 20px rgba(26,74,107,0.5), inset 0 2px 4px rgba(255,255,255,0.2);
   }
 
   .letter-date {
@@ -270,6 +432,8 @@
     line-height: 1.4;
   }
 
+  .water-salutation { color: var(--water-blue); }
+
   .letter-body {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(1rem, 2vw, 1.15rem);
@@ -277,15 +441,14 @@
     color: #2C1A0E;
   }
 
-  .letter-body p {
-    margin-bottom: 20px;
-  }
+  .letter-body p { margin-bottom: 20px; }
 
   .letter-body .emphasis {
     color: var(--crimson);
     font-style: italic;
     font-weight: 600;
   }
+  .water-letter-body .emphasis { color: var(--water-blue); }
 
   .letter-body .arabic {
     font-size: 1.4rem;
@@ -321,9 +484,9 @@
     margin-top: 8px;
   }
 
-  /* ── SCENE-SPECIFIC LAYOUTS ── */
+  .water-sign .name-sign { color: var(--water-blue); }
 
-  /* Scene 0 — Entrance */
+  /* ── SCENE-SPECIFIC LAYOUTS ── */
   #s0 { text-align: center; }
 
   .crown-icon {
@@ -348,19 +511,17 @@
     margin-top: 10px;
   }
 
-  /* Scene 1 — Prelude */
-  #s1 .scroll-container {
-    max-width: 620px;
-    text-align: center;
+  #s1 .scroll-container { max-width: 620px; text-align: center; }
+  #s5 { text-align: center; }
+
+  #s6, #s8, #s13 {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
   }
 
-  /* Scenes 2–4 — Fact chapters */
-  .chapter-scene { 
-    text-align: center;
-    overflow-y: auto;
-    max-height: 100vh;
-    padding: 40px 24px;
-  }
+  #s7 { text-align: center; }
 
   .chapter-icon {
     font-size: clamp(2.5rem, 6vw, 4rem);
@@ -397,20 +558,6 @@
     transition: width 1s linear;
     box-shadow: 0 0 10px var(--gold);
   }
-
-  /* Scene 5 — Interlude */
-  #s5 { text-align: center; }
-
-  /* Scene 6 — The Letter */
-  #s6 {
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow-y: auto;
-  }
-
-  /* Scene 7 — Close */
-  #s7 { text-align: center; }
 
   /* ── FADE-IN CHILDREN ── */
   .fade-child {
@@ -449,11 +596,67 @@
     50% { opacity: 1; }
   }
 
+  /* Water ripple decoration */
+  .water-ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(91,164,207,0.2);
+    animation: ripple 4s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes ripple {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  /* Hadith box */
+  .hadith-box {
+    background: rgba(26,74,107,0.15);
+    border: 1px solid rgba(91,164,207,0.35);
+    border-left: 3px solid var(--water-light);
+    padding: 16px 20px;
+    border-radius: 0 2px 2px 0;
+    font-style: italic;
+    color: #1A3A5C;
+    margin: 16px 0 20px;
+  }
+
+  .water-daily-card {
+    background: rgba(26,74,107,0.08);
+    border: 1px solid rgba(91,164,207,0.25);
+    border-radius: 2px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 680px;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .water-daily-card .wdc-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .water-daily-card .wdc-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    color: rgba(250,246,239,0.85);
+    line-height: 1.5;
+    text-align: left;
+  }
+  .water-daily-card .wdc-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--water-light);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 600px) {
     .fact-card { padding: 20px 18px; }
     .letter-wrap { padding: 36px 20px; }
     .royal-btn { padding: 12px 28px; }
+    .scroll-card { padding: 18px 20px; }
   }
 </style>
 </head>
@@ -462,7 +665,7 @@
 <!-- BACKGROUND -->
 <div class="bg-layer stars" id="starfield"></div>
 
-<!-- ORNAMENTAL CORNERS (SVG) -->
+<!-- ORNAMENTAL CORNERS -->
 <svg class="ornament ornament-tl" width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <path d="M10 10 L10 70 Q10 10 70 10 Z" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
   <path d="M20 20 L20 60 Q20 20 60 20 Z" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
@@ -493,16 +696,16 @@
 <!-- CONFETTI CANVAS -->
 <canvas id="confetti-canvas"></canvas>
 
-<!-- ══════════════════════════════════
-     SCENE 0 — THE ROYAL SUMMONS
-══════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════
+     SCENE 0: THE ROYAL SUMMONS — SCROLL LIBRARY
+══════════════════════════════════════════════════════ -->
 <section class="scene active" id="s0">
   <span class="crown-icon">👑</span>
   <p class="chapter-label fade-child">A Royal Decree</p>
   <h1 class="royal-title fade-child" style="transition-delay:0.2s">
     By Order of the Heart<br>
     <span style="font-size:0.55em; color: var(--gold-light); font-family:'Cormorant Garamond',serif; font-style:italic; letter-spacing:0.04em;">
-      This message has been sealed for you and you alone
+      These scrolls have been sealed for you and you alone
     </span>
   </h1>
   <div class="divider fade-child" style="transition-delay:0.4s">
@@ -510,21 +713,38 @@
     <span class="divider-diamond">✦</span>
     <div class="divider-line"></div>
   </div>
-  <p class="body-text fade-child" style="transition-delay:0.6s; font-size:clamp(1.1rem,2.8vw,1.5rem); color:var(--gold-light); font-style:italic;">
-    For Kabirah. For Oluwashekemi. For Abidemi.
+  <p class="body-text fade-child" style="transition-delay:0.6s; font-size:clamp(1rem,2.4vw,1.25rem); color:rgba(250,246,239,0.7); margin-bottom:12px;">
+    Choose a scroll, Kabirah. Each one was written for you.
   </p>
-  <p class="body-text fade-child" style="transition-delay:0.8s; font-size:clamp(0.9rem,2vw,1.1rem); margin-top:12px; color:rgba(250,246,239,0.7);">
-    What lies ahead will take a little time.<br>Please give it every second.
-  </p>
-  <button class="royal-btn fade-child" style="transition-delay:1s" onclick="goTo(1)">
-    Enter the Chamber
-  </button>
-  <p class="seal-line fade-child" style="transition-delay:1.2s">Issued under the seal of love &amp; deen</p>
+
+  <div class="scroll-library fade-child" style="transition-delay:0.75s">
+
+    <!-- Scroll I: The Original -->
+    <div class="scroll-card" onclick="startScrollOne()">
+      <span class="scroll-card-number">Scroll I</span>
+      <div class="scroll-card-title">The Letter of the Deen</div>
+      <p class="scroll-card-desc">On your crown, your prayer, your azkar, and why someone refuses to let you walk this dunya without knowing your worth.</p>
+      <span class="scroll-card-arrow">→</span>
+    </div>
+
+    <!-- Scroll II: Water -->
+    <div class="scroll-card water-card" onclick="startScrollTwo()">
+      <span class="scroll-card-number">Scroll II</span>
+      <div class="scroll-card-title">The Gift of Living Water</div>
+      <p class="scroll-card-desc">On the science and the sunnah of water, how much your body deserves, and what it means when someone watches over your health.</p>
+      <span class="scroll-card-arrow">→</span>
+    </div>
+
+  </div>
+
+  <p class="seal-line fade-child" style="transition-delay:1s; margin-top:18px;">Issued under the seal of love &amp; deen</p>
 </section>
 
 <!-- ══════════════════════════════════
-     SCENE 1 — THE PRELUDE
+     ░░░ SCROLL I — SCENES 1–7 ░░░
 ══════════════════════════════════ -->
+
+<!-- SCENE 1: THE PRELUDE -->
 <section class="scene" id="s1">
   <div class="scroll-container">
     <p class="chapter-label fade-child">Prelude</p>
@@ -535,14 +755,14 @@
       <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
     </div>
     <p class="body-text fade-child" style="transition-delay:0.45s;">
-      You are Kabirah; the great one. You are Oluwashekemi; one who command strength. You are Abidemi;born to a crown.
+      You are Kabirah; the great one. You are Oluwashekemi; she who commands strength. You are Abidemi; born to a crown.
     </p>
     <p class="body-text italic-quote fade-child" style="transition-delay:0.6s; margin-top:18px;">
       "Every name your mother gave you was a prophecy."
     </p>
     <p class="body-text fade-child" style="transition-delay:0.75s; margin-top:18px; color:rgba(250,246,239,0.75); font-size:clamp(0.9rem,2vw,1.1rem);">
       This journey has three chambers before the letter.<br>
-      Each one holds a truth about <em style="color:var(--gold-light);">who you are called to be</em>  and why someone loves you enough to build this for you.
+      Each one holds a truth about <em style="color:var(--gold-light);">who you are called to be</em> and why someone loves you enough to build this for you.
     </p>
     <button class="royal-btn fade-child" style="transition-delay:0.9s" onclick="goTo(2)">
       Enter the First Chamber
@@ -550,9 +770,7 @@
   </div>
 </section>
 
-<!-- ══════════════════════════════════
-     SCENE 2 — THE HIJAB CHAMBER
-══════════════════════════════════ -->
+<!-- SCENE 2: THE HIJAB CHAMBER -->
 <section class="scene chapter-scene" id="s2">
   <span class="chapter-icon">🌸</span>
   <p class="chapter-label fade-child">Chamber One</p>
@@ -563,7 +781,7 @@
     <div class="divider-line"></div><span class="divider-diamond">✦</span><div class="divider-line"></div>
   </div>
   <p class="body-text italic-quote fade-child" style="transition-delay:0.35s; font-size:clamp(0.9rem,2vw,1.1rem); color:rgba(240,208,128,0.8); margin-bottom:18px;">
-    "O Prophet, tell your wives and daughters and the believing women to draw their outer garments around them."  Qur'an 33:59
+    "O Prophet, tell your wives and daughters and the believing women to draw their outer garments around them." Qur'an 33:59
   </p>
   <div class="facts-grid fade-child" style="transition-delay:0.5s">
     <div class="fact-card">
@@ -575,7 +793,7 @@
     </div>
     <div class="fact-card">
       <span class="fact-card-number">02</span>
-      <p class="fact-title">Psychology & Autonomy</p>
+      <p class="fact-title">Psychology &amp; Autonomy</p>
       <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
         Researchers at Oxford University (2018) studying Muslim women in 11 countries found that those who wore hijab by personal conviction reported significantly higher scores for self-determination, personal identity clarity, and resistance to objectification. The hijab, when chosen freely, is not a restriction. It is armour.
       </p>
@@ -588,14 +806,9 @@
       </p>
     </div>
   </div>
-  <button class="royal-btn fade-child" style="transition-delay:0.65s; margin-top:20px;" onclick="goTo(3)">
-    The Second Chamber
-  </button>
 </section>
 
-<!-- ══════════════════════════════════
-     SCENE 3 — THE SALAH CHAMBER
-══════════════════════════════════ -->
+<!-- SCENE 3: THE SALAH CHAMBER -->
 <section class="scene chapter-scene" id="s3">
   <span class="chapter-icon">🕌</span>
   <p class="chapter-label fade-child">Chamber Two</p>
@@ -611,14 +824,14 @@
   <div class="facts-grid fade-child" style="transition-delay:0.5s">
     <div class="fact-card">
       <span class="fact-card-number">01</span>
-      <p class="fact-title"> Neuroscience of Sujood</p>
+      <p class="fact-title">Neuroscience of Sujood</p>
       <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
-        During sujood (prostration), the head drops below the heart for the first time in waking hours. This increases blood flow to the prefrontal cortex the area responsible for decision-making and emotional regulation. A 2017 study in the <em>International Journal of Medical Research</em> confirmed that regular prostration is associated with reduced anxiety and improved emotional clarity.
+        During sujood (prostration), the head drops below the heart for the first time in waking hours. This increases blood flow to the prefrontal cortex, the area responsible for decision-making and emotional regulation. A 2017 study in the <em>International Journal of Medical Research</em> confirmed that regular prostration is associated with reduced anxiety and improved emotional clarity.
       </p>
     </div>
     <div class="fact-card">
       <span class="fact-card-number">02</span>
-      <p class="fact-title"> Biomechanics</p>
+      <p class="fact-title">Biomechanics</p>
       <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
         The five daily prayers involve 13 distinct physical positions. Research from the University of New England (2019) showed that consistent salah performed correctly over years is equivalent in musculoskeletal benefit to 30 minutes of moderate daily stretching, reducing lower back pain and improving joint flexibility, particularly in the knees, hips, and spine.
       </p>
@@ -631,16 +844,11 @@
       </p>
     </div>
   </div>
-  <button class="royal-btn fade-child" style="transition-delay:0.65s; margin-top:20px;" onclick="goTo(4)">
-    The Third Chamber
-  </button>
 </section>
 
-<!-- ══════════════════════════════════
-     SCENE 4 — THE AZKAR CHAMBER
-══════════════════════════════════ -->
+<!-- SCENE 4: THE AZKAR CHAMBER -->
 <section class="scene chapter-scene" id="s4">
-  <span class="chapter-icon"></span>
+  <span class="chapter-icon">🌙</span>
   <p class="chapter-label fade-child">Chamber Three</p>
   <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem);">
     The Medicine of the Tongue
@@ -654,16 +862,16 @@
   <div class="facts-grid fade-child" style="transition-delay:0.5s">
     <div class="fact-card">
       <span class="fact-card-number">01</span>
-      <p class="fact-title">Cortisol & Dhikr</p>
+      <p class="fact-title">Cortisol &amp; Dhikr</p>
       <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
         A study published in the <em>Journal of Religion and Health</em> (2020) found that participants who engaged in repetitive dhikr (remembrance) for 15 minutes daily showed a measurable drop in salivary cortisol, the primary stress hormone. Comparable to a 20-minute guided meditation session. The rhythm of SubhanAllah, Alhamdulillah, Allahu Akbar is not just spiritual. It is physiological.
       </p>
     </div>
     <div class="fact-card">
       <span class="fact-card-number">02</span>
-      <p class="fact-title">Morning & Evening Azkar</p>
+      <p class="fact-title">Morning &amp; Evening Azkar</p>
       <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
-        Neuroscientists studying habit formation (Duhigg, 2012; MIT Habit Lab) found that structured morning and evening rituals specifically ones that begin and end with the same verbal pattern anchor the brain's default mode network. The morning and evening azkar do this exactly. The Prophet ﷺ built a neuroscience-backed mental framework 1,400 years before the research.
+        Neuroscientists studying habit formation (Duhigg, 2012; MIT Habit Lab) found that structured morning and evening rituals, specifically ones that begin and end with the same verbal pattern, anchor the brain's default mode network. The morning and evening azkar do this exactly. The Prophet ﷺ built a neuroscience-backed mental framework 1,400 years before the research.
       </p>
     </div>
     <div class="fact-card">
@@ -674,14 +882,9 @@
       </p>
     </div>
   </div>
-  <button class="royal-btn fade-child" style="transition-delay:0.65s; margin-top:20px;" onclick="goTo(5)">
-    Almost There — One More Step
-  </button>
 </section>
 
-<!-- ══════════════════════════════════
-     SCENE 5 — THE INTERLUDE
-══════════════════════════════════ -->
+<!-- SCENE 5: THE INTERLUDE -->
 <section class="scene" id="s5">
   <p class="chapter-label fade-child">Before the Letter</p>
   <h2 class="royal-title fade-child" style="transition-delay:0.2s; font-size:clamp(1.1rem,3.5vw,2.4rem);">
@@ -706,89 +909,68 @@
   </button>
 </section>
 
-<!-- ══════════════════════════════════
-     SCENE 6 — THE LETTER
-══════════════════════════════════ -->
+<!-- SCENE 6: THE LETTER (SCROLL I) -->
 <section class="scene" id="s6">
   <div class="letter-wrap fade-child">
     <div class="letter-wax-seal">💌</div>
-
     <p class="letter-date">Sealed with love. Written for eternity.</p>
-
     <p class="letter-salutation">
       To my Kabirah, My Kemi, My Bidemi,<br>
       <span style="font-size:0.75em; font-weight:400; color:#8B5E3C; font-style:italic;">The great one. The strong one. The crowned one.</span>
     </p>
 
     <div class="letter-body">
-
       <p>
-        I did not build this for you because I had nothing else to do. I built this because there are things I feel things that don't come out right in a text message or a phone call and they deserve to be put somewhere worthy of you.
+        I did not build this for you because I had nothing else to do. I built this because there are things I feel, things that don't come out right in a text message or a phone call, and they deserve to be put somewhere worthy of you.
       </p>
-
       <p>
-        I love you. Not the way people say that word when they mean comfort or convenience. I love you <span class="emphasis">lillahi wa rasulihi</span> for the sake of Allah and His Messenger ﷺ which is the only kind of love that doesn't eventually run out.
+        I love you. Not the way people say that word when they mean comfort or convenience. I love you <span class="emphasis">lillahi wa rasulihi</span>, for the sake of Allah and His Messenger ﷺ, which is the only kind of love that doesn't eventually run out.
       </p>
-
       <span class="arabic">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</span>
       <span class="transliteration">We belong to Allah and to Him we shall return.</span>
-
       <p>
         That ayah is about loss. But I think about it every time I think about you because to love someone properly is to know that she belongs, first, to Allah. You are not mine to possess. You are Allah's creation, and He lent you to this dunya. I am just asking deeply, humbly asking that He write me into the chapter of your life.
       </p>
-
       <p>
         I want to be with you in this life, Kemi. <span class="emphasis">And I want to be with you in the next.</span> And there is only one road that leads there and it passes through the deen. That is why I will never ask you to set it down.
       </p>
-
       <p>
         When I talk to you about your hijab, I am not criticising you. I am saying: <em>wear your crown properly, because you are a queen and queens do not walk into rooms without theirs.</em> When I bring up the prayer, I am not policing you. I am saying: <em>don't let the five conversations between you and Allah slip away</em> because this dunya will take everything if you let it. When I ask about your azkar, I am not nagging. I am saying: <em>I want you protected at dawn and at dusk</em>, because some dangers cannot be seen.
       </p>
-
       <p>
         I know you are sassy. I know you are adamant. Bidemi, that fire in you, I do not want to extinguish it. I want it directed toward jannah. Toward something permanent. Because you are not built for the temporary.
       </p>
-
       <p>
         I will not compromise on the deen. Not because I am rigid. Because I have seen what happens when two people love each other without Allah in the middle and it is a beautiful house built on sand. I want us on stone.
       </p>
-
       <p>
-        So here is what I am asking, Kabirah in plain words, with no decoration:
+        So here is what I am asking, Kabirah, in plain words, with no decoration:
       </p>
-
       <p style="background: rgba(139,26,42,0.07); border-left: 3px solid var(--crimson); padding: 16px 20px; border-radius: 0 2px 2px 0; font-style:italic; color: #3A1010;">
         Be by my side. In this life, in the tests, in the easy days and the hard ones. Wear your hijab on mornings when it feels like effort. Make your sujood on nights when you're too tired to stand. Say your azkar when the world is loud. And let me be the person next to you while you do all of it.
       </p>
-
       <p>
         I am not perfect. I am not asking you to be perfect. I am asking you to be <span class="emphasis">consistent</span> because consistency in the deen is what separates those who arrive at jannah from those who were almost there.
       </p>
-
       <p>
-        I love every version of you. I love the sassy version that argues back. I love the quiet version. I love the you that's still figuring things out. But the version of you that I want to see in the akhirah, the version I am building this for is the one who chose Allah first, every day, even when it wasn't easy.
+        I love every version of you. I love the sassy version that argues back. I love the quiet version. I love the you that's still figuring things out. But the version of you that I want to see in the akhirah, the version I am building this for, is the one who chose Allah first, every day, even when it wasn't easy.
       </p>
-
       <span class="arabic">اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا</span>
       <span class="transliteration">O Allah, bless us in what You have provided for us.</span>
-
       <p>
         I make du'a for you every day. By name. All three of your names. I ask Allah to guard you, to guide you, to make you from the women of jannah, the ones Surah At-Tahrim describes: devoted, repentant, worshipping.
       </p>
-
       <p>
-        This is my love for you. Not just the warmth you feel in your chest. But the kind that looks ahead  past this life and says: <span class="emphasis">I want to find you there too.</span>
+        This is my love for you. Not just the warmth you feel in your chest. But the kind that looks ahead, past this life, and says: <span class="emphasis">I want to find you there too.</span>
       </p>
-
       <p>
         Please don't make me look for you there and not find you.
       </p>
-
     </div>
 
     <div class="letter-sign">
       With love that is lillahi wa rasulihi,<br>
-      <span class="name-sign">Yours, always in this dunya and the next Ayanda Abdurrahmon Adeniran</span>
+      <span class="name-sign">Yours, always in this dunya and the next — Ayanda Abdurrahmon Adeniran</span>
     </div>
 
     <div style="text-align:center; margin-top:36px;">
@@ -799,9 +981,7 @@
   </div>
 </section>
 
-<!-- ══════════════════════════════════
-     SCENE 7 — THE CLOSING
-══════════════════════════════════ -->
+<!-- SCENE 7: THE CLOSING (SCROLL I) -->
 <section class="scene" id="s7">
   <span class="crown-icon">🌙</span>
   <p class="chapter-label fade-child">Until Jannah</p>
@@ -818,10 +998,291 @@
     Kabirah · Kemi · Bidemi. Three names, one soul, forever loved.
   </p>
   <button class="royal-btn fade-child" style="transition-delay:0.8s; margin-top:28px;" onclick="goTo(0)">
-    From the Beginning
+    Return to the Scrolls
   </button>
 </section>
 
+
+<!-- ══════════════════════════════════════════════════════
+     ░░░ SCROLL II — WATER — SCENES 8–13 ░░░
+══════════════════════════════════════════════════════ -->
+
+<!-- SCENE 8: WATER PRELUDE -->
+<section class="scene" id="s8" style="justify-content:center; text-align:center; padding:24px;">
+  <span class="crown-icon" style="filter:drop-shadow(0 0 30px rgba(91,164,207,0.7));">💧</span>
+  <p class="chapter-label fade-child" style="color:var(--water-light);">Scroll II</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,2rem); color:var(--water-light); text-shadow:0 0 40px rgba(91,164,207,0.5);">
+    The Gift of Living Water
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.3s">
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+    <span class="divider-diamond" style="color:var(--water-light)">✦</span>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+  </div>
+  <p class="body-text fade-child" style="transition-delay:0.45s; max-width:580px; font-size:clamp(0.95rem,2.2vw,1.2rem);">
+    Allah said in the Qur'an: <em style="color:var(--water-light);">"And We made from water every living thing."</em> Al-Anbiya 21:30.<br><br>
+    Before this becomes science, know that it is first an act of love. Someone who loves you is asking: are you drinking your water?
+  </p>
+  <button class="royal-btn fade-child" style="transition-delay:0.7s; border-color:var(--water-light); color:var(--water-light);" onclick="goTo(9)">
+    Enter the First Chamber
+  </button>
+</section>
+
+<!-- SCENE 9: WATER — ISLAMIC IMPORTANCE -->
+<section class="scene chapter-scene" id="s9">
+  <span class="chapter-icon" style="animation-name:pulse;">💦</span>
+  <p class="chapter-label fade-child" style="color:var(--water-light);">Chamber One</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem); color:var(--water-light); text-shadow:0 0 30px rgba(91,164,207,0.4);">
+    Water in the Deen
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.25s">
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+    <span class="divider-diamond" style="color:var(--water-light)">✦</span>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.35s; font-size:clamp(0.9rem,2vw,1.1rem); color:rgba(91,164,207,0.9); margin-bottom:18px;">
+    "And We send down from the sky pure water." Qur'an 25:48
+  </p>
+  <div class="facts-grid fade-child" style="transition-delay:0.5s">
+    <div class="fact-card water-fact">
+      <span class="fact-card-number">01</span>
+      <p class="fact-title">The Qur'anic Foundation</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        Allah mentions water more than 60 times in the Qur'an. He describes it as the origin of all life (21:30), as a mercy sent from the sky (25:48), and as a means of purification (8:11). In Islam, water is not a convenience. It is a divine gift that sustains both the body and the spirit. Every act of wudu reminds us: purity begins with water.
+      </p>
+    </div>
+    <div class="fact-card water-fact">
+      <span class="fact-card-number">02</span>
+      <p class="fact-title">The Sunnah of Drinking</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        The Prophet Muhammad ﷺ taught us to drink water in three sips, while seated, and to say Bismillah before and Alhamdulillah after. Science now confirms that drinking slowly allows the salivary glands to release digestive enzymes, reducing acidity and aiding absorption. The Prophet ﷺ also warned against drinking while standing, a practice linked by modern gastroenterologists to acid reflux and incomplete nutrient absorption.
+      </p>
+    </div>
+    <div class="fact-card water-fact">
+      <span class="fact-card-number">03</span>
+      <p class="fact-title">Zamzam: The Blessed Water</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        The Prophet ﷺ said: "The best water on the face of the earth is the water of Zamzam." Scientists at the King Fahd University of Petroleum and Minerals found that Zamzam water contains unique concentrations of calcium, magnesium, and fluoride that exceed typical mineral waters, with a near-perfect alkaline pH. It has been flowing without interruption for over 4,000 years. Allah built a spring that science is still studying.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 10: WATER — SCIENTIFIC IMPORTANCE -->
+<section class="scene chapter-scene" id="s10">
+  <span class="chapter-icon">🔬</span>
+  <p class="chapter-label fade-child" style="color:var(--water-light);">Chamber Two</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem); color:var(--water-light); text-shadow:0 0 30px rgba(91,164,207,0.4);">
+    What Science Says About You and Water
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.25s">
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+    <span class="divider-diamond" style="color:var(--water-light)">✦</span>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.35s; font-size:clamp(0.9rem,2vw,1.1rem); color:rgba(91,164,207,0.9); margin-bottom:18px;">
+    Your body is approximately 60% water. The brain is 73%. The lungs are 83%.
+  </p>
+  <div class="facts-grid fade-child" style="transition-delay:0.5s">
+    <div class="fact-card water-fact">
+      <span class="fact-card-number">01</span>
+      <p class="fact-title">Water and the Brain</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        Research published in the <em>Journal of Nutrition</em> (2012) found that even mild dehydration of just 1.36% of body weight caused impaired mood, reduced concentration, and increased perception of task difficulty in young women. The brain cannot think clearly when it is thirsty. Drinking water is not self-care. It is a prerequisite for the clear mind Allah gave you.
+      </p>
+    </div>
+    <div class="fact-card water-fact">
+      <span class="fact-card-number">02</span>
+      <p class="fact-title">Water and the Skin</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        A 2015 study in <em>Clinical, Cosmetic and Investigational Dermatology</em> confirmed that increased daily water intake directly improves skin density, thickness, and hydration in women. Kabirah, every glass of water is a skincare routine. It works from the inside out, softening the skin that already carries the glow Allah placed in it.
+      </p>
+    </div>
+    <div class="fact-card water-fact">
+      <span class="fact-card-number">03</span>
+      <p class="fact-title">Water and the Heart</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem);">
+        A six-year study of 20,000 adults published in the <em>American Journal of Epidemiology</em> found that those who drank more than five glasses of water per day were 41% less likely to die from a heart attack compared to those who drank two glasses or fewer. Water keeps the blood thinner, the heart working less hard, and the vessels cleaner. Your heart deserves that ease.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 11: WATER — HOW MUCH & WHAT HAPPENS WITHOUT IT -->
+<section class="scene chapter-scene" id="s11">
+  <span class="chapter-icon">⚗️</span>
+  <p class="chapter-label fade-child" style="color:var(--water-light);">Chamber Three</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.15s; font-size:clamp(1rem,3vw,1.9rem); color:var(--water-light); text-shadow:0 0 30px rgba(91,164,207,0.4);">
+    How Much, and What Happens Without It
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.25s">
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+    <span class="divider-diamond" style="color:var(--water-light)">✦</span>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+  </div>
+  <div class="facts-grid fade-child" style="transition-delay:0.4s; align-items:center;">
+
+    <p class="body-text italic-quote" style="font-size:clamp(0.95rem,2.2vw,1.2rem); color:rgba(91,164,207,0.9); margin-bottom:4px;">
+      The recommended daily intake
+    </p>
+
+    <div class="water-daily-card">
+      <span class="wdc-icon">🥛</span>
+      <div class="wdc-text">
+        <div class="wdc-label">For women (WHO & NHS guidance)</div>
+        At least 2.0 to 2.7 litres (roughly 8 to 10 glasses) of water daily. In a warm climate like Nigeria, this rises to 3.0 litres or more due to heat and perspiration. Fruit, soup, and other liquids count, but plain water remains the gold standard.
+      </div>
+    </div>
+
+    <div class="water-daily-card">
+      <span class="wdc-icon">☀️</span>
+      <div class="wdc-text">
+        <div class="wdc-label">Practical rhythm</div>
+        One glass before Fajr. One after each salah. One before bed. That is six glasses woven already into the architecture of the day Allah gave you.
+      </div>
+    </div>
+
+    <div class="fact-card water-fact" style="margin-top:8px;">
+      <span class="fact-card-number">!</span>
+      <p class="fact-title">Effects of Not Drinking Enough</p>
+      <p class="body-text" style="text-align:left; font-size:clamp(0.9rem,2vw,1.1rem); line-height:1.8;">
+        Chronic low water intake has been linked to kidney stones (the most painful condition a woman can experience), urinary tract infections, persistent headaches, severe fatigue that no amount of sleep cures, poor digestion and bloating, brain fog, dry and ageing skin, and over time, increased risk of hypertension and kidney disease. The body does not whisper that it is thirsty. It shouts through pain.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 12: WATER INTERLUDE -->
+<section class="scene" id="s12" style="justify-content:center; text-align:center; padding:24px;">
+  <p class="chapter-label fade-child" style="color:var(--water-light);">Before the Letter</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.2s; font-size:clamp(1.1rem,3.5vw,2.2rem); color:var(--water-light); text-shadow:0 0 30px rgba(91,164,207,0.4);">
+    You have walked through all three chambers.
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.35s">
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+    <span class="divider-diamond" style="color:var(--water-light)">✦</span>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+  </div>
+  <p class="body-text fade-child" style="transition-delay:0.5s; font-size:clamp(1rem,2.5vw,1.3rem); max-width:580px;">
+    Water is Qur'an before it is chemistry.<br>
+    It is sunnah before it is medicine.<br>
+    It is love, before it is anything else.
+  </p>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.65s; margin-top:20px; max-width:560px; font-size:clamp(1rem,2.5vw,1.3rem); color:rgba(91,164,207,0.9);">
+    And the person who sent you this scroll just wants you to drink your water.
+  </p>
+  <p class="body-text fade-child" style="transition-delay:0.8s; margin-top:20px; font-size:clamp(0.9rem,2vw,1rem); color:rgba(250,246,239,0.6);">
+    The letter is now open.
+  </p>
+  <button class="royal-btn fade-child" style="transition-delay:0.95s; border-color:var(--water-light); color:var(--water-light);" onclick="goTo(13); launchConfetti();">
+    Open the Letter
+  </button>
+</section>
+
+<!-- SCENE 13: THE WATER LETTER -->
+<section class="scene" id="s13">
+  <div class="letter-wrap water-wrap fade-child">
+    <div class="letter-wax-seal water-seal">💧</div>
+    <p class="letter-date" style="color:#3A6A8A;">Written with care. Sealed with love.</p>
+    <p class="letter-salutation water-salutation">
+      To my Kabirah, my Kemi, my Bidemi,<br>
+      <span style="font-size:0.75em; font-weight:400; color:#4A7A9A; font-style:italic;">The great one. The strong one. The one who is so deeply, carefully loved.</span>
+    </p>
+
+    <div class="letter-body water-letter-body" style="color:#1A2C3A;">
+
+      <p>
+        I want to talk to you about something simple. Something so ordinary that most people never think about it twice. I want to talk to you about water.
+      </p>
+
+      <p>
+        Not because it sounds medical or clinical. But because loving you means paying attention to things that the world takes for granted. And one of the things I notice is that you do not always drink enough water, and that, Kabirah, is something I am not willing to be quiet about.
+      </p>
+
+      <p>
+        Allah said, <span class="emphasis" style="color:var(--water-blue);">"And We made from water every living thing."</span> Al-Anbiya 21:30. He did not say this as a footnote. He said it as a declaration. Water is not secondary in your life. It is foundational. It is the substance through which Allah chose to sustain every creation He placed on this earth, including you. Every cell in your body holds water inside it. Every thought your beautiful mind forms depends on it. Every beat of your heart is eased by it. When you do not drink enough, you are not just thirsty. You are asking your entire body to run on less than it was designed to receive.
+      </p>
+
+      <p>
+        The Prophet ﷺ showed us how to drink. Slowly, seated, in three sips. Bismillah before. Alhamdulillah after. This is not ritual for the sake of ritual. It is the body being honoured the way Allah intended. Science has since confirmed what the Prophet ﷺ already practised: drinking slowly improves digestion, reduces acidity, and allows the body to absorb what it needs. He knew. And he showed us. SubhanAllah.
+      </p>
+
+      <div class="hadith-box" style="background:rgba(26,74,107,0.08); border-left:3px solid var(--water-light); padding:16px 20px; border-radius:0 2px 2px 0; font-style:italic; color:#1A3A5C; margin:16px 0 20px;">
+        "Do not drink water in one gulp as a camel does, but drink it in two or three intervals, mentioning the name of Allah before you drink and praising Him after."<br>
+        <span style="font-style:normal; font-size:0.85em; color:#3A6A8A;">Tirmidhi</span>
+      </div>
+
+      <p>
+        Now let me tell you what your body needs, because I want you informed and not guessing. The World Health Organisation and the NHS both recommend that a woman drink at least 2.0 to 2.7 litres of water per day. In Nigeria, where the heat takes from you without asking, that number rises closer to 3 litres on a warm day. That is roughly 8 to 10 glasses. It sounds like a lot until you break it down. One glass before Fajr, when your body has gone hours without water through the night. One glass after each of your five prayers. One glass before you sleep. That is seven glasses, and they fit already inside the rhythm of a day built around salah. Allah, in His mercy, gave you a structure through which you can also care for your health without even trying.
+      </p>
+
+      <p>
+        And now let me tell you what happens when you do not drink enough, because I love you too much to keep this gentle. Chronic dehydration causes kidney stones, and Kabirah, kidney stones are one of the most excruciating experiences the human body can go through. It causes urinary tract infections that come back again and again for women who do not flush their system enough. It causes headaches that no painkiller fully resolves, because the real problem is water. It causes fatigue so deep that no amount of sleep cures it. It causes dry skin, dull skin, skin that loses the radiance it was built to carry. It causes brain fog, poor concentration, irritability. Over years, it damages the kidneys silently, and by the time symptoms are obvious, the harm has already been done.
+      </p>
+
+      <p>
+        Your skin, your mind, your heart, your kidneys. All of them are asking for water. And I am asking on their behalf because I want you whole. I want you healthy. I want you here, in full brightness, for a very long time.
+      </p>
+
+      <p>
+        I am not asking you to overhaul your life. I am asking you to fill your glass. I am asking you to carry a bottle. I am asking you to let water be something you do not deprive yourself of, because you are someone who deserves every good thing, and water is one of the most freely given good things on this earth.
+      </p>
+
+      <p>
+        Allah poured it from the sky as mercy. The Prophet ﷺ honoured it with etiquette. Your body was designed for it. And the man writing this letter is watching from where he sits, making du'a that you are taking care of the vessel Allah placed your soul inside.
+      </p>
+
+      <p style="background:rgba(26,74,107,0.08); border-left:3px solid var(--water-light); padding:16px 20px; border-radius:0 2px 2px 0; font-style:italic; color:#1A3A5C;">
+        Drink your water, Kabirah. Say Bismillah. Take three sips. Say Alhamdulillah. Do it again. And know that every time you do, someone, somewhere, is making du'a for your health, your skin, your mind, your heart, and every part of you that Allah made precious.
+      </p>
+
+      <p>
+        I love you far too much to watch you be anything less than your healthiest, most vibrant, most radiant self. This is not a lecture. This is a love letter in the form of a glass of water.
+      </p>
+
+    </div>
+
+    <div class="letter-sign water-sign" style="color:#1A2C3A;">
+      With love that is complete, and concern that is sincere,<br>
+      <span class="name-sign">Yours, in health and in deen, Ayanda Abdurrahmon Adeniran</span>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <button class="royal-btn" onclick="goTo(14)" style="font-size:0.75rem; border-color:var(--water-light); color:var(--water-light);">
+        Close the Letter
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 14: THE WATER CLOSING -->
+<section class="scene" id="s14" style="justify-content:center; text-align:center; padding:24px;">
+  <span class="crown-icon" style="filter:drop-shadow(0 0 30px rgba(91,164,207,0.7));">🌊</span>
+  <p class="chapter-label fade-child" style="color:var(--water-light);">Until Next Time</p>
+  <h2 class="royal-title fade-child" style="transition-delay:0.2s; font-size:clamp(1rem,3vw,2rem); color:var(--water-light); text-shadow:0 0 30px rgba(91,164,207,0.4);">
+    May Allah keep you well,<br>inside and out.
+  </h2>
+  <div class="divider fade-child" style="transition-delay:0.35s">
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+    <span class="divider-diamond" style="color:var(--water-light)">✦</span>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--water-light),transparent)"></div>
+  </div>
+  <p class="body-text italic-quote fade-child" style="transition-delay:0.5s; max-width:500px; font-size:clamp(1rem,2.5vw,1.3rem); color:rgba(91,164,207,0.9);">
+    "And We send down from the sky pure water." Qur'an 25:48
+  </p>
+  <p class="body-text fade-child" style="transition-delay:0.65s; margin-top:20px; color:rgba(250,246,239,0.6); font-size:clamp(0.85rem,1.8vw,1rem);">
+    Go drink a glass of water. Say Bismillah. He will be happy.
+  </p>
+  <button class="royal-btn fade-child" style="transition-delay:0.8s; margin-top:28px; border-color:var(--water-light); color:var(--water-light);" onclick="goTo(0)">
+    Return to the Scrolls
+  </button>
+</section>
+
+
+<!-- STICKY CHAPTER BUTTON BAR -->
+<div class="chapter-btn-bar" id="chapterBar">
+  <button class="royal-btn" id="chapterBtn" onclick="">Next Chamber</button>
+</div>
 
 <script>
   // ── STAR FIELD ──
@@ -848,11 +1309,46 @@
   const totalScenes = scenes.length;
   let currentScene = 0;
 
+  const chapterBar = document.getElementById('chapterBar');
+  const chapterBtn = document.getElementById('chapterBtn');
+
+  // chapterConfig: scenes that should show a sticky "Next" button
+  const chapterConfig = {
+    // Scroll I chapters
+    2: { label: 'The Second Chamber', target: 3, water: false },
+    3: { label: 'The Third Chamber',  target: 4, water: false },
+    4: { label: 'Almost There, One More Step', target: 5, water: false },
+    // Scroll II chapters
+    9:  { label: 'The Second Chamber', target: 10, water: true },
+    10: { label: 'The Third Chamber',  target: 11, water: true },
+    11: { label: 'Almost There, One More Step', target: 12, water: true },
+  };
+
   function goTo(index) {
     scenes[currentScene].classList.remove('active');
     currentScene = index;
     const scene = scenes[index];
     scene.classList.add('active');
+    scene.scrollTop = 0;
+
+    // Sticky bar
+    if (chapterConfig[index]) {
+      const cfg = chapterConfig[index];
+      chapterBtn.textContent = cfg.label;
+      chapterBtn.onclick = () => goTo(cfg.target);
+      // Water-toned bar
+      if (cfg.water) {
+        chapterBtn.style.borderColor = 'var(--water-light)';
+        chapterBtn.style.color = 'var(--water-light)';
+        chapterBtn.style.setProperty('--btn-hover-bg', 'var(--water-blue)');
+      } else {
+        chapterBtn.style.borderColor = '';
+        chapterBtn.style.color = '';
+      }
+      setTimeout(() => chapterBar.classList.add('show'), 600);
+    } else {
+      chapterBar.classList.remove('show');
+    }
 
     // Fade children
     const children = scene.querySelectorAll('.fade-child');
@@ -866,12 +1362,16 @@
     // Progress bar
     const pct = (index / (totalScenes - 1)) * 100;
     document.getElementById('progressBar').style.width = pct + '%';
+  }
 
-    // Scroll letter to top when entering
-    if (index === 6) {
-      const lw = document.querySelector('.letter-wrap');
-      if (lw) lw.scrollTop = 0;
-    }
+  // Scroll I entry
+  function startScrollOne() {
+    goTo(1);
+  }
+
+  // Scroll II entry
+  function startScrollTwo() {
+    goTo(8);
   }
 
   // Initialise scene 0 children
@@ -890,7 +1390,7 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ['#C9A84C','#F0D080','#8B1A2A','#C0283D','#fff','#E8C97A','#6A0F2A'];
+    const colors = ['#C9A84C','#F0D080','#8B1A2A','#C0283D','#fff','#5BA4CF','#1A4A6B','#D6EAF8','#E8C97A'];
     const pieces = Array.from({length: 160}, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * -canvas.height,
